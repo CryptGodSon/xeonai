@@ -78,7 +78,6 @@ Then, open your browser and navigate to `http://localhost:8000`.
 
 ## 📬 Contact
 - **GitHub:** [@CryptGodSon](https://github.com/CryptGodSon)
-- **Email:** montemr@gmail.com
 
 ## 📜 License
 This project is for educational and portfolio purposes. 
