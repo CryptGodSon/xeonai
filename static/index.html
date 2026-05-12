@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XEON AI</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/logo/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/logo/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/logo/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="/logo/favicon_io/site.webmanifest">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script type="module" crossorigin src="/static/assets/index-BCG1fG55.js"></script>
+  <link rel="stylesheet" crossorigin href="/static/assets/index-RywYGvcK.css">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="intro-screen">
+        <div class="intro-content">
+            <div class="intro-logo">
+                <img src="/logo/logoxeonai.png" alt="XEONAI Logo">
+            </div>
+            <button id="start-app-btn">Initialize System</button>
+        </div>
+    </div>
+
+    <!-- Application Structure -->
+    <div class="app-layout">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="logo" id="sidebar-logo">
+                    <img src="/logo/logoxeonai.png" alt="XEONAI Logo">
+                </div>
+                
+                <button class="new-chat-btn">
+                    <i class="fa-solid fa-plus"></i> New Chat
+                </button>
+
+                <div class="chat-history">
+                    <h3>Recent</h3>
+                    <div class="history-list" id="history-list">
+                        <!-- Real chat history will appear here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="auth-buttons">
+                    <button id="login-btn" class="auth-btn login">Log In</button>
+                    <button id="signup-btn" class="auth-btn signup">Sign Up</button>
+                </div>
+                <button class="settings-btn" id="settings-btn">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </button>
+                <a href="https://github.com/CryptGodSon" target="_blank" class="github-link">
+                    <i class="fa-brands fa-github"></i>
+                    <span>CryptGodSon</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <!-- Top Dropdown Menu (Model Selection) -->
+            <div class="top-model-selector">
+                <button id="model-dropdown-btn">
+                    XEONAI <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div id="model-dropdown-menu">
+                    <div class="model-option active">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Gemini 1.5 Flash (Free)</span>
+                    </div>
+                    <div class="model-option locked">
+                        <i class="fa-solid fa-star"></i>
+                        <span>XEON Pro <br><small>Coming soon: $2.99/mo or $25/yr</small></span>
+                        <i class="fa-solid fa-lock lock-icon"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-box" id="chat-box">
+                <div class="message system-message">
+                    XEON initialized. How can I help you today?
+                </div>
+            </div>
+
+            <div class="input-container">
+                <form id="chat-form">
+                    <div class="input-wrapper">
+                        <label for="file-upload" class="file-label">
+                            <i class="fa-solid fa-paperclip"></i>
+                        </label>
+                        <input type="file" id="file-upload" hidden>
+                        
+                        <input type="text" id="user-input" placeholder="Type a message or attach a file..." autocomplete="off">
+                        
+                        <button type="submit" id="send-btn">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </button>
+                    </div>
+                </form>
+                <div id="file-preview" class="file-preview"></div>
+                <p class="disclaimer">XEONAI can make mistakes. Check important info. Do your own research. Powered by Gemini 1.5 (Free version).</p>
+            </div>
+        </main>
+        
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content settings-layout">
+            <div class="settings-sidebar">
+                <h2>Settings</h2>
+                <button class="tab-btn active" data-tab="account"><i class="fa-solid fa-user"></i> Account</button>
+                <button class="tab-btn" data-tab="appearance"><i class="fa-solid fa-palette"></i> Appearance</button>
+                <button class="tab-btn" data-tab="behavior"><i class="fa-solid fa-brain"></i> Behavior</button>
+                <button class="tab-btn" data-tab="safety"><i class="fa-solid fa-shield-halved"></i> Safety & Filters</button>
+                <button class="tab-btn" data-tab="imagegen"><i class="fa-solid fa-image"></i> Image Gen</button>
+                <button class="tab-btn" data-tab="privacy"><i class="fa-solid fa-lock"></i> Privacy & Data</button>
+            </div>
+            
+            <div class="settings-main">
+                <div class="modal-header">
+                    <button class="close-modal">&times;</button>
+                </div>
+
+                <div class="tab-content active" id="tab-account">
+                    <h3>Account Info</h3>
+                    <div class="auth-status-box">
+                        <i class="fa-solid fa-user-circle"></i>
+                        <div class="auth-text">
+                            <p>You are not logged in.</p>
+                            <small>Log in to sync your chat history.</small>
+                        </div>
+                        <button class="login-redirect-btn">Log In</button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-appearance">
+                    <h3>Appearance</h3>
+                    <div class="setting-item">
+                        <label>Theme</label>
+                        <select id="theme-select">
+                            <option value="dark">Deep Space (Dark)</option>
+                            <option value="light">Light Mode</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Font Size</label>
+                        <select id="font-size-select">
+                            <option value="small">Small</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-behavior">
+                    <h3>System Behavior</h3>
+                    <div class="setting-item">
+                        <label>Creativity (Temperature)</label>
+                        <input type="range" min="0" max="100" value="70" class="custom-slider" id="temp-slider">
+                        <div class="slider-labels">
+                            <span>Precise</span>
+                            <span>Balanced</span>
+                            <span>Creative</span>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>Response Length</label>
+                        <select id="response-length">
+                            <option value="short">Short</option>
+                            <option value="standard" selected>Standard</option>
+                            <option value="detailed">Detailed</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>System Prompt</label>
+                        <textarea id="system-prompt" rows="4" placeholder="e.g. Always respond like a pirate..."></textarea>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-safety">
+                    <h3>Safety & Filters</h3>
+                    <div class="setting-item toggle-item">
+                        <div class="toggle-info">
+                            <label>NSFW Filter</label>
+                            <small>Block explicit or sensitive generated content.</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked id="nsfw-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>Banned Words</label>
+                        <textarea id="banned-words" rows="3" placeholder="Comma-separated list of words to block..."></textarea>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-imagegen">
+                    <h3>Image Generation</h3>
+                    <div class="setting-item">
+                        <label>Default Art Style</label>
+                        <select id="img-style">
+                            <option value="photorealistic">Photorealistic</option>
+                            <option value="anime">Anime / Manga</option>
+                            <option value="digitalart">Digital Art</option>
+                            <option value="3drender">3D Render</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Aspect Ratio</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="aspect" value="1:1" checked> 1:1</label>
+                            <label><input type="radio" name="aspect" value="16:9"> 16:9</label>
+                            <label><input type="radio" name="aspect" value="9:16"> 9:16</label>
+                        </div>
+                    </div>
+                    <div class="setting-item toggle-item">
+                        <div class="toggle-info">
+                            <label>High-Res Mode</label>
+                            <small>Takes longer but produces highly detailed images.</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="highres-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-privacy">
+                    <h3>Privacy & Data</h3>
+                    <p class="setting-desc">Manage your local data and conversation history.</p>
+                    <div class="privacy-buttons">
+                        <button id="export-btn" class="action-btn"><i class="fa-solid fa-download"></i> Export Chat History</button>
+                        <button id="delete-chats-btn" class="action-btn danger"><i class="fa-solid fa-trash-can"></i> Delete All Chats</button>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="save-settings">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal (Login / Sign Up) -->
+    <div id="auth-modal" class="modal">
+        <div class="auth-modal-content">
+            <button class="close-auth"><i class="fa-solid fa-xmark"></i></button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-target="login-form">Log In</button>
+                <button class="auth-tab" data-target="signup-form">Sign Up</button>
+                <div class="auth-slider"></div>
+            </div>
+            
+            <div class="auth-forms-container">
+                <!-- Log In Form -->
+                <form id="login-form" class="auth-form active">
+                    <h3>Welcome back</h3>
+                    <p>Enter your details to access your account.</p>
+                    <div class="input-group">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <a href="#" class="forgot-pwd">Forgot password?</a>
+                    <button type="submit" class="auth-submit-btn">Log In</button>
+                </form>
+
+                <!-- Sign Up Form -->
+                <form id="signup-form" class="auth-form">
+                    <h3>Create Account</h3>
+                    <p>Join XEONAI today.</p>
+                    <div class="input-group">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="auth-submit-btn">Sign Up</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
